@@ -124,6 +124,7 @@ export class VoiceAgent {
   readonly sms: VoiceSms;
   readonly emergency: EmergencyLookup;
   readonly journey: JourneyVoice;
+  readonly concise: boolean;
   constructor(
     readonly pool: Pool,
     options: {
@@ -133,6 +134,8 @@ export class VoiceAgent {
       smsProvider?: SmsProvider;
       smsAppUrl?: string;
       demoEnabled?: boolean;
+      /** VOICE_CONCISE_DEMO: shorter stage calls (see emergency-voice.ts). */
+      concise?: boolean;
       autoPropose?: boolean;
       agent?: Agent;
     } = {},
@@ -143,7 +146,9 @@ export class VoiceAgent {
       now: this.now,
       provider: options.smsProvider,
       demoEnabled: options.demoEnabled,
+      concise: options.concise,
     });
+    this.concise = options.concise === true;
     this.journey = new JourneyVoice(pool, this.emergency, {
       now: this.now,
       agent: options.agent ?? null,
@@ -178,7 +183,17 @@ export class VoiceAgent {
       return this.emergency.verifySpokenCode(callId, args);
     if (name === "get_emergency_patient_location") {
       voiceEmptyInputSchema.parse(args);
-      return this.emergency.location(callId);
+      const location = await this.emergency.location(callId);
+      if (!this.concise || location.status !== "location_available") return location;
+      // Stage mode: one turn answers "where is she" and "how is it going", so the caller never
+      // spends a turn asking how long. The status still goes through the Guardian as usual.
+      const visit = await this.journey.status(callId);
+      return {
+        ...location,
+        visit: visit ? { status: visit.status, say: "say" in visit ? visit.say : undefined } : null,
+        message:
+          "In at most two short sentences: the recorded facility and area, then the meaning of visit.say, including any wait range. Add nothing else.",
+      };
     }
     if (name === "get_journey_status") {
       voiceEmptyInputSchema.parse(args);

@@ -38,9 +38,12 @@ import { createTwilioSmsProvider } from "./twilio-sms.js";
 import { registerVoiceSmsRoutes } from "./voice-sms-routes.js";
 import {
   emergencyBackendInstructions,
+  emergencyConciseBackendInstructions,
+  emergencyConciseVoiceInstructions,
   emergencyVoiceInstructions,
   emergencyVoiceTools,
 } from "./emergency-voice.js";
+import { conciseGreeting } from "./voice-persona.js";
 
 type CallParams = { Params: { id: string } };
 export function registerVoiceRoutes(
@@ -52,6 +55,8 @@ export function registerVoiceRoutes(
     transferProvider?: TransferProvider;
     demoEnabled?: boolean;
     autoPropose?: boolean;
+    /** VOICE_CONCISE_DEMO: the short stage version of Alex. Off unless asked for. */
+    concise?: boolean;
     agent?: Agent;
   } = {},
 ) {
@@ -65,6 +70,7 @@ export function registerVoiceRoutes(
     transferProvider: options.transferProvider ?? createTwilioTransferProvider(config),
     smsProvider: createTwilioSmsProvider(config),
     demoEnabled: options.demoEnabled,
+    concise: options.concise,
     autoPropose: options.autoPropose,
     agent: options.agent,
   });
@@ -337,8 +343,13 @@ export function registerVoiceRoutes(
           backendModel: config.backendModel,
           voice: config.voice,
           conversationInstructions:
-            config.scenario === "emergency_contact" ? emergencyVoiceInstructions : undefined,
-          instructions: `${config.scenario === "emergency_contact" ? emergencyBackendInstructions : voiceAgentInstructions}\nCurrent server time is ${now().toISOString()} UTC. The fictional clinic uses America/Halifax. Ask the caller to confirm exact dates and time zone for relative expressions such as next week.`,
+            config.scenario === "emergency_contact"
+              ? options.concise
+                ? emergencyConciseVoiceInstructions
+                : emergencyVoiceInstructions
+              : undefined,
+          greeting: options.concise ? conciseGreeting : undefined,
+          instructions: `${config.scenario === "emergency_contact" ? (options.concise ? emergencyConciseBackendInstructions : emergencyBackendInstructions) : voiceAgentInstructions}\nCurrent server time is ${now().toISOString()} UTC. The fictional clinic uses America/Halifax. Ask the caller to confirm exact dates and time zone for relative expressions such as next week.`,
           tools:
             config.scenario === "emergency_contact"
               ? [

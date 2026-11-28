@@ -1,0 +1,461 @@
+/* Live showcase (/professional/ed/showcase): three real app panels in one widescreen frame.
+   Covers the staff shell; leaves room at the bottom for the docked demo bar. */
+
+.scx {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 12px;
+  /* Room for the demo bar's one-row Advanced mode; the taller guided deck may overlap. */
+  padding: 12px 16px min(var(--dbar-reserve, 16px), 132px);
+  background: #f4ecdf;
+  color: var(--vc-ink);
+  font-family: var(--vc-font);
+}
+.scx-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.scx-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 8px;
+  color: #d9772b;
+  font-family: var(--vc-display);
+}
+.scx-brand b {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #d9772b;
+}
+.scx-brand i {
+  font-style: normal;
+  color: #0f7d86;
+}
+.scx-brand small {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5d676b;
+}
+.scx-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid #e2d6c3;
+  border-radius: 999px;
+  background: #fffaf2;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease;
+}
+.scx-pill b {
+  font-weight: 800;
+}
+.scx-pill s {
+  color: #8d8474;
+  font-weight: 600;
+}
+.scx-pill[data-tone="care"] {
+  border-color: #d9772b;
+  background: #fbe6d2;
+}
+.scx-pill[data-tone="teal"] {
+  border-color: #9ccfd3;
+  background: #dcefef;
+  color: #0b5f66;
+  font-family: ui-monospace, "Cascadia Mono", monospace;
+}
+.scx-pill[data-tone="quiet"] {
+  color: #5d676b;
+  font-family: ui-monospace, "Cascadia Mono", monospace;
+}
+.scx-pill[data-tone="ok"] {
+  border-color: #9fd6b6;
+  background: #dcf1e5;
+  color: #155c38;
+}
+.scx-gates {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.scx-gates li {
+  padding: 6px 11px;
+  border: 1px solid #e2d6c3;
+  border-radius: 999px;
+  background: #fffaf2;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #8d8474;
+}
+.scx-gates li[data-gate="pass"] {
+  border-color: #9fd6b6;
+  background: #dcf1e5;
+  color: #155c38;
+}
+.scx-gates li[data-gate="pass"]::before {
+  content: "✓ ";
+}
+.scx-gates li[data-gate="fail"] {
+  border-color: #c8433a;
+  background: #f8dcd8;
+  color: #9b2c24;
+}
+.scx-gates li[data-gate="fail"]::before {
+  content: "✕ ";
+}
+.scx-pop {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  z-index: 950;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(720px, 90vw);
+  padding: 12px 18px;
+  border: 2px solid #0f7d86;
+  border-radius: 16px;
+  background: #fffaf2;
+  box-shadow: 0 14px 30px rgb(80 55 25 / 18%);
+  animation: scx-pop 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.scx-pop[data-kind="recheck"] {
+  border-color: #c8433a;
+  color: #9b2c24;
+}
+.scx-pop span {
+  display: grid;
+  gap: 2px;
+}
+.scx-pop small {
+  color: #5d676b;
+  font-size: 0.85rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+@keyframes scx-pop {
+  from {
+    opacity: 0;
+    translate: -50% -12px;
+  }
+}
+.scx-panels {
+  display: grid;
+  grid-template-columns: 400px minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 12px;
+  min-height: 0;
+}
+.scx-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid #e2d6c3;
+  border-radius: 18px;
+  background: #fffaf2;
+}
+.scx-panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 12px;
+  border-bottom: 1px solid #e2d6c3;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+.scx-panel h2 small {
+  color: #8d8474;
+  font-family: ui-monospace, "Cascadia Mono", monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.scx-panel h2 > button {
+  margin-left: auto;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #e2d6c3;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+.scx-tabs {
+  display: inline-flex;
+  gap: 4px;
+}
+.scx-tabs button {
+  padding: 5px 10px;
+  border: 1px solid #e2d6c3;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.scx-tabs button[aria-pressed="true"] {
+  border-color: #0f7d86;
+  background: #0f7d86;
+  color: #fff;
+}
+.scx-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+.scx-frame[hidden] {
+  display: none;
+}
+.scx-phone {
+  background: #16222a;
+}
+.scx-phone h2 {
+  color: #f4efe6;
+  border-bottom-color: #2b3a43;
+}
+.scx-phone h2 > button {
+  background: #22313a;
+  border-color: #2b3a43;
+  color: #f4efe6;
+}
+.scx-device {
+  min-height: 0;
+  padding: 10px;
+}
+.scx-device .scx-frame {
+  border-radius: 22px;
+}
+/* ?stage=1 (the pitch site's slide): Maya's phone in a phone-shaped frame, full height, beside
+   the live feed. No header row; the demo bar docks under the feed, right of the phone. */
+.scx[data-stage] {
+  grid-template-rows: minmax(0, 1fr);
+  padding-bottom: 12px;
+}
+.scx[data-stage] .scx-panels {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.scx[data-stage] .scx-panel:not(.scx-phone) {
+  margin-bottom: calc(var(--dbar-reserve, 16px) - 12px);
+}
+/* A phone call adds its panel between Maya's phone and the live feed. */
+.scx[data-stage] .scx-panels[data-call] {
+  grid-template-columns: auto minmax(340px, 0.85fr) minmax(0, 1.15fr);
+}
+.scx-call {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.scx-call h2 {
+  background: #16222a;
+  color: #f4efe6;
+  border-bottom-color: #16222a;
+}
+.scx-call h2 small {
+  color: #b9c3c0;
+}
+.scx-call[data-live] h2 {
+  background: #0f7d86;
+  border-bottom-color: #0f7d86;
+}
+.scx-call[data-live] h2 small {
+  color: #d6eeee;
+}
+.scx-call-time {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.05rem;
+}
+.scx-call-body {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 10px;
+  min-height: 0;
+  padding: 12px;
+}
+.scx-call-who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.scx-call-who b {
+  margin-left: auto;
+  font-weight: 700;
+  color: #5d676b;
+}
+.scx-call-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #8d8474;
+}
+.scx-call[data-live] .scx-call-dot {
+  background: #2f9e62;
+  box-shadow: 0 0 0 4px rgb(47 158 98 / 20%);
+}
+.scx-call-checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.scx-call-checks li {
+  padding: 7px 10px;
+  border: 1px solid #e2d6c3;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #8d8474;
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease,
+    color 300ms ease;
+}
+.scx-call-checks li[data-gate="pass"] {
+  border-color: #9fd6b6;
+  background: #dcf1e5;
+  color: #155c38;
+}
+.scx-call-checks li[data-gate="pass"]::before {
+  content: "✓ ";
+}
+.scx-call-checks li[data-gate="fail"] {
+  grid-column: 1 / -1;
+  border-color: #c8433a;
+  background: #f8dcd8;
+  color: #9b2c24;
+}
+.scx-call-checks li[data-gate="fail"]::before {
+  content: "✕ ";
+}
+.scx-call-turns {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  margin: 0;
+  padding: 2px;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+.scx-call-turns li {
+  max-width: 88%;
+  padding: 9px 13px;
+  border-radius: 14px;
+  font-size: 1.02rem;
+  line-height: 1.4;
+  animation: scx-turn 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes scx-turn {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scx-call-turns li {
+    animation: none;
+  }
+}
+.scx-call-turns li b {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: #5d676b;
+}
+.scx-call-turns li[data-speaker="caller"] {
+  align-self: flex-start;
+  background: #e8ede9;
+  border-bottom-left-radius: 4px;
+}
+.scx-call-turns li[data-speaker="assistant"] {
+  align-self: flex-end;
+  background: #fbe6d2;
+  border-bottom-right-radius: 4px;
+}
+.scx-call-turns li[data-speaking] {
+  box-shadow: 0 0 0 2px #d9772b;
+}
+.scx-call-turns .scx-call-empty {
+  align-self: center;
+  color: #5d676b;
+  background: none;
+}
+.scx[data-stage] .scx-phone h2 small {
+  display: none;
+}
+/* One row on the slide: the patient list ("More") and tuck-away are not needed on stage. */
+html:has(.scx[data-stage]) .dbar .dbar-more,
+html:has(.scx[data-stage]) .dbar .dbar-end .dbar-icon {
+  display: none;
+}
+/* Until someone drags it (that sets an inline position), the bar sits right of the phone. */
+html:has(.scx[data-stage]) .dbar:not([style]) {
+  left: calc(var(--scx-phone-w, 0px) + 12px);
+  bottom: 12px;
+  transform: none;
+  width: auto;
+  max-width: none;
+  right: 16px;
+}
+.scx[data-stage] .scx-phone {
+  border-color: #16222a;
+  border-radius: 36px;
+}
+.scx[data-stage] .scx-device {
+  padding: 4px 10px 12px;
+}
+/* The page renders at 390 x 844 (a real phone) and is scaled to the frame's height. */
+.scx[data-stage] .scx-screen {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 390 / 844;
+  overflow: hidden;
+  border-radius: 26px;
+  background: #fff;
+}
+.scx[data-stage] .scx-screen .scx-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 390px;
+  height: 844px;
+  transform: scale(var(--scx-scale, 0.5));
+  transform-origin: 0 0;
+}
+.scx :focus-visible {
+  outline: 3px solid #d9772b;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scx-pop {
+    animation: none;
+  }
+}

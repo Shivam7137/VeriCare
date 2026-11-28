@@ -12,6 +12,7 @@ export function buildApp(
   demoEnabled = false,
   autoPropose = false,
   agent: Agent = null,
+  voiceConcise = false,
 ) {
   const app = Fastify({ logger: false });
   app.get("/health", async () => ({
@@ -109,6 +110,6 @@ export function buildApp(
   registerJourneyRoutes(app, pool, { agent });
   // The demo control bar moves fictional visits and the department clock. Demo mode only.
   if (demoEnabled) registerDemoRoutes(app, pool, { agent });
-  registerVoiceRoutes(app, pool, { demoEnabled, autoPropose, agent });
+  registerVoiceRoutes(app, pool, { demoEnabled, autoPropose, agent, concise: voiceConcise });
   return app;
 }

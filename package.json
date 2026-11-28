@@ -30,6 +30,7 @@
     "db:stop": "docker compose stop db",
     "db:migrate": "tsx --env-file=.env apps/api/src/migrate.ts",
     "db:seed": "tsx --env-file=.env apps/api/src/seed.ts",
+    "demo:cli": "node scripts/demo-cli.mjs",
     "demo:gateway": "node scripts/demo-gateway.mjs",
     "twin": "tsx --env-file=.env apps/api/src/twin/run.ts",
     "twin:reset": "tsx --env-file=.env apps/api/src/twin/reset.ts"

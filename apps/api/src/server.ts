@@ -8,6 +8,7 @@ import { ingestHl7, tickFeed } from "./journey/ingest.js";
 import { createJourneySmsSender, dispatchJourneySms } from "./journey/sms.js";
 import { startMllpListener } from "./opor/mllp.js";
 import { readVoiceConfig } from "./voice-config.js";
+import { conciseDemoEnabled } from "./voice-persona.js";
 
 const pool = createPool();
 const host = process.env.API_HOST ?? "127.0.0.1";
@@ -28,9 +29,18 @@ const agent = createVisitAgent(pool, {
   onError: quiet("Visit Agent"),
 });
 // Opt-in: the scheduling agent offers the earliest open slot when a request is verified.
-const app = buildApp(pool, demoEnabled, process.env.AGENT_AUTO_PROPOSE === "true", agent);
+// VOICE_CONCISE_DEMO=true: Alex's short stage version for a timed live call.
+const voiceConcise = conciseDemoEnabled();
+const app = buildApp(
+  pool,
+  demoEnabled,
+  process.env.AGENT_AUTO_PROPOSE === "true",
+  agent,
+  voiceConcise,
+);
 await app.listen({ host, port: Number(process.env.API_PORT ?? 4100) });
 console.log(`Synthetic backend API listening on ${host}:${process.env.API_PORT ?? 4100}`);
+if (voiceConcise) console.log("Alex: concise stage mode (VOICE_CONCISE_DEMO=true)");
 console.log(
   agent.defer
     ? `Visit Agent: language model ${agent.model}, knowledge base ${agent.retriever.hybrid ? "hybrid" : "lexical"} retrieval`

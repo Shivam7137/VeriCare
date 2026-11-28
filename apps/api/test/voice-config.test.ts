@@ -18,7 +18,7 @@ test("voice defaults to a ready simulator without activating supplied credential
   assert.equal(empty.mode, "simulated");
   assert.equal(empty.liveEnabled, false);
   assert.equal(empty.realtimeModel, "gpt-realtime");
-  assert.equal(empty.liveModel, "gpt-live-1");
+  assert.equal(empty.liveModel, "gpt-live-1.1");
   assert.equal(empty.backendModel, "gpt-6-luna");
   assert.equal(empty.voice, "gleam");
   assert.equal(voiceReadiness(empty).ready, true);
@@ -142,4 +142,10 @@ test("an explicit wildcard permits all phone numbers without making an empty lis
     voiceReadiness(readVoiceConfig({ ...liveEnv, VOICE_ALLOWED_NUMBERS: "" })).liveReady,
     false,
   );
+});
+
+test("both GPT-Live snapshots are accepted and anything else is refused", () => {
+  assert.equal(readVoiceConfig({ OPENAI_LIVE_MODEL: "gpt-live-1" }).liveModel, "gpt-live-1");
+  assert.equal(readVoiceConfig({ OPENAI_LIVE_MODEL: "gpt-live-1.1" }).liveModel, "gpt-live-1.1");
+  assert.equal(voiceReadiness(readVoiceConfig({ OPENAI_LIVE_MODEL: "gpt-live-9" })).ready, false);
 });

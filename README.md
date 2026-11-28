@@ -222,7 +222,7 @@ More: [the Visit Agent, its tools and its knowledge base](docs/design/visit-agen
 | ----------------------------------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------- |
 | **Stage-time model `stage-gbq-1`** (ours)                   | Minutes until each step ahead, as a calibrated low / typical / high range | Inside the API, from exported trees: no ML runtime         |
 | OpenAI `gpt-6-luna` (configurable with `VISIT_AGENT_MODEL`) | Visit Agent planning through tool calls                                   | OpenAI API, behind the Guardian; rules planner as fallback |
-| OpenAI `gpt-live-1`                                         | Alex's real-time voice                                                    | Twilio Media Streams to the OpenAI realtime API            |
+| OpenAI `gpt-live-1.1`                                       | Alex's real-time voice                                                    | Twilio Media Streams to the OpenAI realtime API            |
 | OpenAI `text-embedding-3-small` (optional)                  | Knowledge-base search alongside BM25                                      | Off by default (`KB_EMBEDDINGS=true`)                      |
 
 ### The wait model

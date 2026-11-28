@@ -130,6 +130,13 @@ async function call<T>(path: string, init?: { body: unknown }): Promise<T> {
   return body as T;
 }
 
+/**
+ * The finale's "+3 Urgent": three sicker (level-2) patients arrive through the hospital feed and
+ * are seen before Maya, so the wait model re-runs and her range moves.
+ */
+export const URGENT_THREE = { type: "add", count: 3, ctas: 2 } as const satisfies DemoAction;
+export const URGENT_THREE_NOTE = "Three urgent (level 2) arrivals, seen ahead of Maya.";
+
 export const demo = {
   state: (visit?: string, contact?: string) => {
     const query = new URLSearchParams();

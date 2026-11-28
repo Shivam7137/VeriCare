@@ -684,3 +684,9 @@ footer {
     line-height: 1.5;
   }
 }
+
+/* The patient app framed as a phone on the live showcase stage: a phone has no scrollbar,
+   and a desktop one would take 15 of its 390 pixels. data-embedded is set after hydration. */
+html[data-embedded]:has(.vcp-tabs) {
+  scrollbar-width: none;
+}

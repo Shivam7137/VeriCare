@@ -43,8 +43,12 @@ const MIN = 60_000;
 const SEC = 1000;
 const MAX_OPEN = 70;
 const MAX_SKIP_MIN = 480;
+// Level 3: her range starts near the province's three-hour average, so the finale's "+3 Urgent"
+// (three level-2 arrivals seen ahead of her) moves it visibly and stays under the six-hour line
+// above which the phone shows no range. At level 4 she started at 75-255 min and +3 Urgent
+// pushed her past six hours, so her phone went blank instead of showing the shift.
 const MAYA_PLAN: Partial<Plan> = {
-  ctas: 4,
+  ctas: 3,
   raz: false,
   triageMin: 8,
   labs: true,

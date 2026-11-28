@@ -159,6 +159,12 @@ test("the control bar only accepts actions it understands", () => {
     count: 2,
     ctas: 2,
   });
+  // The Demo Bar's "+3 Urgent": three level-2 arrivals ahead of Maya.
+  assert.deepEqual(parseDemoAction({ type: "add", count: 3, ctas: 2 }), {
+    type: "add",
+    count: 3,
+    ctas: 2,
+  });
   assert.deepEqual(parseDemoAction({ type: "skip", minutes: 60 }), { type: "skip", minutes: 60 });
   assert.deepEqual(parseDemoAction({ type: "keep" }), { type: "keep" });
   for (const bad of [

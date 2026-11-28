@@ -1,5 +1,12 @@
 import type { HTMLAttributes, Ref } from "react";
-import { SPEEDS, speedHint, type DemoAction, type DemoLive } from "../lib/demo";
+import {
+  SPEEDS,
+  URGENT_THREE,
+  URGENT_THREE_NOTE,
+  speedHint,
+  type DemoAction,
+  type DemoLive,
+} from "../lib/demo";
 import { clock, minutesText } from "../lib/journey";
 import { Glyph } from "./demo-glyphs";
 import { Brand } from "./demo-panel";
@@ -26,10 +33,11 @@ export function AdvancedRow({
   grip: HTMLAttributes<HTMLButtonElement>;
   open: boolean;
   resetRef: Ref<HTMLButtonElement>;
-  onRun: (key: string, action: DemoAction) => void;
+  onRun: (key: string, action: DemoAction, note?: string) => void;
   onOpen: (open: boolean) => void;
   onAskReset: () => void;
-  onSimple: () => void;
+  /** Absent on the showcase stage, which keeps this row. */
+  onSimple?: () => void;
   onTuck: () => void;
 }) {
   const act = (key: string, action: DemoAction) => () => onRun(key, action);
@@ -103,6 +111,15 @@ export function AdvancedRow({
             onClick={act("add-5", { type: "add", count: 5 })}
           >
             +5
+          </button>
+          <button
+            type="button"
+            className="dbar-surge"
+            disabled={stuck}
+            title="Three level-2 patients arrive ahead of Maya"
+            onClick={() => onRun("urgent-3", URGENT_THREE, URGENT_THREE_NOTE)}
+          >
+            <Glyph name="bolt" /> +3 Urgent
           </button>
           <button
             type="button"
@@ -184,14 +201,16 @@ export function AdvancedRow({
           <Glyph name={open ? "down" : "up"} />
           <span className="dbar-btn-text">{open ? "Less" : "More"}</span>
         </button>
-        <button
-          type="button"
-          className="dbar-mode"
-          title="Back to the three guided steps"
-          onClick={onSimple}
-        >
-          Simple
-        </button>
+        {onSimple && (
+          <button
+            type="button"
+            className="dbar-mode"
+            title="Back to the three guided steps"
+            onClick={onSimple}
+          >
+            Simple
+          </button>
+        )}
         <button
           type="button"
           className="dbar-icon"

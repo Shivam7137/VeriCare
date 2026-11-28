@@ -11,6 +11,7 @@ import {
   type DemoState,
   type JudgeContact,
 } from "../lib/demo";
+import { isEmbedded, useEmbedded } from "../lib/embed";
 import { clock, minutesText } from "../lib/journey";
 import "../app/demo-bar.css";
 import "../app/demo-steps.css";
@@ -42,6 +43,7 @@ export default function DemoBar() {
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [clean, setClean] = useState(false);
+  const embedded = useEmbedded();
   const place = useBarPlacement(!hidden && !clean);
   useReserveSpace(place.barRef, !hidden && !clean && !gone);
   const [picked, setPicked] = useState<string | null>(null);
@@ -63,6 +65,9 @@ export default function DemoBar() {
   const [surged, setSurged] = useState(false);
   const [contact, setContact] = useState<JudgeContact | null>(null);
   const contactRef = useRef<string | null>(null);
+  // The showcase's stage view (the pitch slide) keeps the one-row controls: the guided steps
+  // would navigate the slide away to other apps.
+  const [stage, setStage] = useState(false);
 
   const live: DemoLive | null = state?.active ? state : null;
   const focusId = picked ?? fromPath;
@@ -80,7 +85,11 @@ export default function DemoBar() {
     if (cleanParam === "1" || cleanParam === "0") write(STORE.clean, cleanParam === "1");
     setClean(read<boolean>(STORE.clean) === true);
     setHidden(read<boolean>(STORE.hidden) === true);
-    if (read<Mode>(STORE.mode) === "advanced") setMode("advanced");
+    const onStage =
+      window.location.pathname === "/professional/ed/showcase" &&
+      new URLSearchParams(window.location.search).get("stage") === "1";
+    setStage(onStage);
+    if (onStage || read<Mode>(STORE.mode) === "advanced") setMode("advanced");
     const savedStep = read<number>(STORE.step);
     if (savedStep === 1 || savedStep === 2 || savedStep === 3) setStep(savedStep);
     const saved = read<JudgeContact>(STORE.contact);
@@ -112,7 +121,8 @@ export default function DemoBar() {
     let timer = 0;
     const tick = async () => {
       // Clean mode (?clean=1): no bar and no polling, so recordings show only the product.
-      if (read<boolean>(STORE.clean) === true) return;
+      // A panel inside the showcase has none either: the host page's bar drives the demo.
+      if (read<boolean>(STORE.clean) === true || isEmbedded()) return;
       if (document.visibilityState === "visible" && !inflight.current) {
         inflight.current = true;
         const ticket = ++issued.current;
@@ -187,6 +197,10 @@ export default function DemoBar() {
       setBusy(key);
       const list = Array.isArray(actions) ? actions : [actions];
       const before = state?.active ? state.model.medianMinutes : null;
+      // The live showcase listens for these to mark "before" and count the agent's choices.
+      const announce = (phase: "start" | "done") =>
+        window.dispatchEvent(new CustomEvent("vc-demo-action", { detail: { key, phase } }));
+      announce("start");
       try {
         let reply: Awaited<ReturnType<typeof demo.act>> | null = null;
         for (const action of list) {
@@ -216,6 +230,7 @@ export default function DemoBar() {
         if (change && after !== null && before !== null)
           setFlash({ text: change, worse: after > before });
         if (list.some((action) => action.type === "surge")) setSurged(true);
+        announce("done");
         if (list.some((action) => action.type === "reset")) setSurged(false);
       } catch (error) {
         say(
@@ -244,7 +259,7 @@ export default function DemoBar() {
   const addContact = (phone: string, estimates: boolean) =>
     void run("contact", { type: "contact", name: "", phone, ...(estimates ? {} : { estimates }) });
 
-  if (gone || clean) return null;
+  if (gone || clean || embedded) return null;
   if (hidden)
     return (
       <button
@@ -348,9 +363,11 @@ export default function DemoBar() {
               </button>
             </>
           )}
-          <button type="button" className="dbar-mode" onClick={() => switchMode("guided")}>
-            Simple
-          </button>
+          {!stage && (
+            <button type="button" className="dbar-mode" onClick={() => switchMode("guided")}>
+              Simple
+            </button>
+          )}
         </div>
       </div>,
       toast && <Toast {...toast} />,
@@ -380,10 +397,10 @@ export default function DemoBar() {
           grip={place.grip}
           open={open}
           resetRef={resetRef}
-          onRun={(key, action) => void run(key, action)}
+          onRun={(key, action, note) => void run(key, action, note)}
           onOpen={setOpen}
           onAskReset={() => setConfirmReset(true)}
-          onSimple={() => switchMode("guided")}
+          onSimple={stage ? undefined : () => switchMode("guided")}
           onTuck={() => tuck(true)}
         />
       )}

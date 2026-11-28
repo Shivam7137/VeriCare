@@ -99,7 +99,7 @@ test("starts GPT-Live with native mulaw, brief greeting and separate backend rul
   await h.connect();
   assert.equal(h.urls[0], "wss://api.openai.com/v1/live/sessions");
   const s = h.live.events("session.start")[0]!.session;
-  assert.equal(s.model, "gpt-live-1");
+  assert.equal(s.model, "gpt-live-1.1");
   assert.equal(s.audio.output.voice, "gleam");
   assert.deepEqual(s.audio.format, { type: "audio/pcmu", rate: 8000 });
   assert.equal(s.delegation.responses.instructions, "Backend rules");
@@ -276,5 +276,5 @@ test("saves native caller and assistant transcript fragments, with backend event
   });
   assert.ok(h.captured.some((e) => e.speaker === "caller" && e.text === "Hello there"));
   assert.ok(h.captured.some((e) => e.speaker === "assistant" && e.text === "Hi there"));
-  assert.ok(h.captured.some((e) => e.details?.model === "gpt-live-1"));
+  assert.ok(h.captured.some((e) => e.details?.model === "gpt-live-1.1"));
 });

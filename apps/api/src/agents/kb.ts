@@ -19,7 +19,8 @@ export const kbArticles: readonly KbArticle[] = [
   {
     id: "visitors",
     title: "Who can wait with a patient",
-    body: "One support person can wait with you in the waiting room. Once you are in a treatment room, the nurse will tell you how many people can join you.",
+    // Worded for the patient and for family alike: the agent sends it word for word to either.
+    body: "Each patient can have one support person with them in the waiting room. Once they are in a treatment room, the nurse will say how many people can join.",
   },
   {
     id: "food_and_drink",

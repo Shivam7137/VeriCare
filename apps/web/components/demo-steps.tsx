@@ -1,7 +1,15 @@
 "use client";
 import Link from "next/link";
 import { useState, type HTMLAttributes, type ReactNode } from "react";
-import type { DemoAction, DemoLive, JudgeContact, JudgePhone, Staffing } from "../lib/demo";
+import {
+  URGENT_THREE,
+  URGENT_THREE_NOTE,
+  type DemoAction,
+  type DemoLive,
+  type JudgeContact,
+  type JudgePhone,
+  type Staffing,
+} from "../lib/demo";
 import { clock } from "../lib/journey";
 import { Glyph } from "./demo-glyphs";
 import { Brand } from "./demo-panel";
@@ -391,6 +399,15 @@ function StepTwo({
       <>
         <div className="dbar-actions">
           {moveMaya}
+          <button
+            type="button"
+            className="dbar-surge"
+            disabled={stuck || busy === "urgent-3"}
+            title="Three level-2 patients arrive ahead of Maya; watch her range move"
+            onClick={() => onRun("urgent-3", URGENT_THREE, URGENT_THREE_NOTE)}
+          >
+            <Glyph name="bolt" /> {busy === "urgent-3" ? "Arriving…" : "+3 Urgent"}
+          </button>
           {maya.step !== "waiting" && maya.step !== "arrived" && reseat}
         </div>
         <form
@@ -438,6 +455,15 @@ function StepTwo({
     <>
       <div className="dbar-actions">
         {moveMaya}
+        <button
+          type="button"
+          className="dbar-surge"
+          disabled={stuck || busy === "urgent-3"}
+          title="Three level-2 patients arrive ahead of Maya; watch her range move"
+          onClick={() => onRun("urgent-3", URGENT_THREE, URGENT_THREE_NOTE)}
+        >
+          <Glyph name="bolt" /> {busy === "urgent-3" ? "Arriving…" : "+3 Urgent"}
+        </button>
         {maya.step !== "waiting" && maya.step !== "arrived" && reseat}
         <button
           type="button"
@@ -510,6 +536,15 @@ function StepThree({
   return (
     <>
       <div className="dbar-actions">
+        <button
+          type="button"
+          className="dbar-surge"
+          disabled={stuck || busy === "urgent-3"}
+          title="Three level-2 patients arrive ahead of Maya; watch her range move"
+          onClick={() => onRun("urgent-3", URGENT_THREE, URGENT_THREE_NOTE)}
+        >
+          <Glyph name="bolt" /> {busy === "urgent-3" ? "Arriving…" : "+3 Urgent"}
+        </button>
         <button
           type="button"
           className="dbar-surge"

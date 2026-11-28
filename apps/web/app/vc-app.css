@@ -1256,3 +1256,14 @@
   display: grid;
   gap: 8px;
 }
+
+/* A staff view framed inside the showcase: no sidebar, no footer, one column. */
+.vca[data-embed] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.vca[data-embed] .vca-side,
+.vca[data-embed] .vca-tabs-mobile,
+.vca[data-embed] .vca-foot,
+.vca[data-embed] .vca-skip {
+  display: none;
+}

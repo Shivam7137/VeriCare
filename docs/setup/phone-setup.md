@@ -35,7 +35,7 @@ Keep keys in the server's private runtime environment or the ignored local `.env
 | `TWILIO_AUTH_TOKEN`          | Actual account auth token for REST authentication and webhook HMAC verification. A proxy placeholder cannot verify signatures.                    |
 | `TWILIO_PHONE_NUMBER`        | Voice-capable caller ID in E.164 form, e.g. `+15555550123`; SMS also requires messaging capability and provider eligibility.                      |
 | `OPENAI_API_KEY`             | OpenAI project API key. `VOICE_OPENAI_API_KEY` is an alternative and takes precedence; use it where `OPENAI_*` names are reserved.                |
-| `OPENAI_LIVE_MODEL`          | `gpt-live-1`, the implemented native Live voice model.                                                                                            |
+| `OPENAI_LIVE_MODEL`          | `gpt-live-1.1` (default) or `gpt-live-1`, the native Live voice models.                                                                           |
 | `OPENAI_VOICE_BACKEND_MODEL` | Defaults to `gpt-6-luna`; handles delegated reasoning and tool requests through Responses.                                                        |
 | `OPENAI_VOICE`               | Defaults to `gleam`, a feminine North American voice for GPT-Live.                                                                                |
 | `VOICE_PUBLIC_BASE_URL`      | Public HTTPS origin routed to this API, without a path/query, e.g. `https://voice.example.com`.                                                   |

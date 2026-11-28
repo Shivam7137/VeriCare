@@ -95,6 +95,29 @@ const locked = () => ({
   message:
     "The code could not be verified after five attempts. Please contact the hospital reception team for help.",
 });
+/**
+ * The one sentence a caller hears whenever anything stops the lookup: a name or birth date
+ * that matches no one, a caller who is not the registered contact, too many attempts, or a
+ * record that may not be shared. It is the same words every time, so a refusal never confirms
+ * that the patient is in the department, and never names them or the registered contact.
+ */
+export const EMERGENCY_HANDOFF_LINE =
+  "I'm sorry, I can't share any information about that. Please speak with the ER team.";
+export const cannotShare = () => ({
+  status: "cannot_share",
+  say: EMERGENCY_HANDOFF_LINE,
+  message: `Say only: "${EMERGENCY_HANDOFF_LINE}" Do not say whether the patient or the contact matched, do not use the patient's name or he, she, him, his or her, and do not mention verification or a location.`,
+});
+/**
+ * The first failed contact check on a call gets one neutral second try: callers often mishear
+ * the question or give the relationship backwards ("my sister" for a brother). The words are the
+ * same whether or not the patient exists, so the retry reveals nothing. The next failure refuses.
+ */
+export const contactRetry = () => ({
+  status: "contact_retry",
+  message:
+    "Say briefly that you couldn't confirm that yet. Ask once more for the caller's own full name and how they are related to the person they are calling about, for example 'I'm her brother'. Do not say whether anything matched, and do not mention the registered contact.",
+});
 const needPatient = () => ({
   status: "patient_details_required",
   message: "Ask for the patient's full name and date of birth before looking up a location.",
@@ -109,7 +132,13 @@ export class EmergencyLookup {
   readonly now: () => Date;
   constructor(
     readonly pool: Pool,
-    readonly options: { now?: () => Date; provider?: SmsProvider; demoEnabled?: boolean } = {},
+    readonly options: {
+      now?: () => Date;
+      provider?: SmsProvider;
+      demoEnabled?: boolean;
+      /** VOICE_CONCISE_DEMO: refuse on the first contact mismatch, with no second try. */
+      concise?: boolean;
+    } = {},
   ) {
     this.now = options.now ?? (() => new Date());
   }
@@ -185,11 +214,7 @@ export class EmergencyLookup {
       const prior = await this.session(db, callId);
       if (prior && prior.lookup_attempts >= 10) {
         await this.clearVerification(db, callId, true);
-        return {
-          status: "patient_lookup_limit",
-          message:
-            "I could not match the patient details. Please contact hospital reception for help.",
-        };
+        return cannotShare();
       }
       const rows = (
         await db.query<{ patient_id: string }>(
@@ -234,18 +259,28 @@ export class EmergencyLookup {
         status: patientId ? "matched" : "not_matched",
         ...(approximate ? { match: "sounds_alike" } : {}),
       });
-      return patientId
-        ? {
-            status: "patient_matched",
-            message:
-              "The name and date of birth match a demo record. Now ask the caller's full name and relationship. Do not disclose the patient's location or registered contact details yet.",
-          }
-        : {
-            status: "patient_not_matched",
-            message:
-              "I couldn't match those details. Please check the patient's full name and date of birth. Do not guess or suggest other patients.",
-          };
+      // The caller hears the same next step whether or not a record matched: telling them
+      // "no match" (or "match") would confirm who is or is not in the department.
+      return {
+        status: "details_recorded",
+        message:
+          "Thank the caller, then ask for their own full name and their relationship to the person they are calling about. Do not say whether anything matched, and do not mention a location or the registered contact.",
+      };
     });
+  }
+  /**
+   * A contact check failed: one neutral retry per call, then the standard refusal. Stage mode
+   * (concise) refuses at once, so an unlisted caller hears the refusal in one exchange.
+   */
+  private async refuseContact(db: Database, callId: string) {
+    const prior = (
+      await db.query<{ n: number }>(
+        "SELECT count(*)::int AS n FROM voice_events WHERE call_id=$1 AND kind='emergency_contact_refused'",
+        [callId],
+      )
+    ).rows[0]!.n;
+    await event(db, callId, "emergency_contact_refused", this.now(), { attempt: prior + 1 });
+    return prior === 0 && !this.options.concise ? contactRetry() : cannotShare();
   }
   async sendCode(callId: string, toolCallId: string, raw: unknown) {
     const input = emergencyContactInputSchema.parse(raw);
@@ -253,22 +288,17 @@ export class EmergencyLookup {
     const prepared = await transaction(this.pool, async (db) => {
       const call = await this.active(db, callId),
         session = await this.session(db, callId);
-      if (!session?.patient_id) return { result: needPatient() };
+      if (!session) return { result: needPatient() };
+      if (!session.patient_id) return { result: await this.refuseContact(db, callId) };
       if (session.verification_failures >= 5) return { result: locked() };
       const patient = await this.patient(db, session.patient_id, call.department_id!);
-      if (!patient) return { result: needPatient() };
+      if (!patient) return { result: await this.refuseContact(db, callId) };
       if (
         !sameName(input.contactName, patient.contact_name) ||
         normalize(input.relationship) !== normalize(patient.contact_relationship)
       ) {
         await this.clearVerification(db, callId);
-        return {
-          result: {
-            status: "contact_not_matched",
-            message:
-              "Those contact details don't match the registered emergency contact. Please check your full name and relationship. Do not reveal the registered details.",
-          },
-        };
+        return { result: await this.refuseContact(db, callId) };
       }
       if (!patient.contact_number || !this.options.provider || call.mode !== "twilio")
         return {
@@ -429,7 +459,7 @@ export class EmergencyLookup {
       const session = await this.session(db, callId);
       if (!session) return null;
       const call = await this.active(db, callId);
-      if (!session.patient_id) return needPatient();
+      if (!session.patient_id) return needContact();
       if (session.verification_failures >= 5 && !demoOverride) return locked();
       const challenge = await this.challenge(db, callId);
       if (!challenge || challenge.invalidated_at || (challenge.consumed_at && !demoOverride))
@@ -500,7 +530,10 @@ export class EmergencyLookup {
   private async authorized(db: Database, callId: string) {
     const call = await this.active(db, callId),
       session = await this.session(db, callId);
-    if (!session?.patient_id) return { gate: needPatient() };
+    if (!session) return { gate: needPatient() };
+    // Details were given but matched no one: ask for the caller's identity exactly as after a
+    // match, so the next step does not reveal the result. send_emergency_contact_code refuses.
+    if (!session.patient_id) return { gate: needContact() };
     const patient = await this.patient(db, session.patient_id, call.department_id!);
     if (
       !patient ||
@@ -544,12 +577,7 @@ export class EmergencyLookup {
       const result = await this.authorized(db, callId);
       if (!result.patient) return result.gate;
       const { patient } = result;
-      if (!patient.location_shareable)
-        return {
-          status: "location_unavailable",
-          message:
-            "The record does not permit a location update. Please contact hospital reception for help.",
-        };
+      if (!patient.location_shareable) return { ...cannotShare(), status: "location_unavailable" };
       await event(db, callId, "emergency_location_shared", this.now(), { status: "authorized" });
       return {
         status: "location_available",

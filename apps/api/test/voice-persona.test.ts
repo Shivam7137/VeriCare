@@ -1,12 +1,17 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  CONCISE_OTP_PROMPT,
   emergencyBackendInstructions,
+  emergencyConciseBackendInstructions,
+  emergencyConciseVoiceInstructions,
   emergencyVoiceInstructions,
   emergencyVoiceTools,
 } from "../src/emergency-voice.js";
 import { voiceAgentInstructions } from "../src/voice-agent.js";
 import {
+  conciseDemoEnabled,
+  conciseGreeting,
   liveGreeting,
   liveVoiceInstructions,
   voiceCareStyle,
@@ -67,4 +72,19 @@ test("a spoken name stays conversational and never weakens verification", () => 
     /never disclose the registered contact's name or relationship/,
   );
   assert.match(emergencyVoiceInstructions, /Using the name they said never means it matched/);
+});
+
+test("VOICE_CONCISE_DEMO is opt-in and keeps every safety rule", () => {
+  assert.equal(conciseDemoEnabled({}), false);
+  assert.equal(conciseDemoEnabled({ VOICE_CONCISE_DEMO: "false" }), false);
+  assert.equal(conciseDemoEnabled({ VOICE_CONCISE_DEMO: "true" }), true);
+  const spoken = /'([^']+)'/.exec(conciseGreeting)![1]!;
+  assert.ok(spoken.split(/\s+/).length <= 9, spoken);
+  assert.ok(emergencyConciseVoiceInstructions.includes(CONCISE_OTP_PROMPT));
+  assert.ok(emergencyConciseVoiceInstructions.includes(voiceLanguageStyle));
+  assert.match(emergencyConciseVoiceInstructions, /cannot_share/);
+  assert.match(emergencyConciseVoiceInstructions, /Never repeat the code aloud/);
+  assert.match(emergencyConciseVoiceInstructions, /no he, she, him, his or her/);
+  assert.ok(emergencyConciseBackendInstructions.startsWith(emergencyBackendInstructions));
+  assert.match(emergencyConciseBackendInstructions, /Keep your own results in English/);
 });

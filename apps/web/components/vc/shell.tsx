@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { clock } from "../../lib/journey";
 import { Icon, type IconName } from "../journey-icons";
+import { useEmbedded } from "../../lib/embed";
 import { DeskProvider, useDesk } from "./desk-context";
 
 const base = "/professional/ed";
@@ -36,6 +37,12 @@ const oversight: NavItem[] = [
     hint: "Answers the agent may send",
   },
   { href: `${base}/mission`, label: "Live feed", icon: "feed", hint: "Feed, agent and messages" },
+  {
+    href: `${base}/showcase`,
+    label: "Showcase",
+    icon: "board",
+    hint: "Patient app, nurse queue and calls side by side",
+  },
 ];
 
 /** The staff app: a fixed sidebar of views, a status bar, and one view at a time. */
@@ -50,6 +57,7 @@ export default function Shell({ children }: { children: ReactNode }) {
 function Frame({ children }: { children: ReactNode }) {
   const path = usePathname();
   const { desk, error } = useDesk();
+  const embedded = useEmbedded();
   const urgent = desk?.tasks.filter((task) => task.priority === 1).length ?? 0;
   const counts: Record<string, number | undefined> = {
     [base]: desk?.tasks.length,
@@ -92,7 +100,7 @@ function Frame({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="vc vca">
+    <div className="vc vca" data-embed={embedded || undefined}>
       <a href="#workspace-main" className="vca-skip">
         Skip to content
       </a>

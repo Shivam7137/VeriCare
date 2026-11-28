@@ -14,6 +14,8 @@ import {
 export interface LiveBridgeOptions extends RealtimeBridgeOptions {
   backendModel?: string;
   conversationInstructions?: string;
+  /** The first words Alex is told to say; defaults to the full greeting. */
+  greeting?: string;
   onVerify(code: string, callId: string): Promise<unknown>;
 }
 
@@ -270,7 +272,7 @@ export function bridgeLive(phone: BridgeSocket, options: LiveBridgeOptions) {
         ready = true;
         clearTimeout(setupTimer);
         monitor.event("session", "GPT-Live connected", {
-          model: options.model ?? "gpt-live-1",
+          model: options.model ?? "gpt-live-1.1",
           voice: options.voice ?? "gleam",
           backendModel: options.backendModel ?? "gpt-6-luna",
           transcripts: "Native Live captions; grouping is approximate",
@@ -279,7 +281,7 @@ export function bridgeLive(phone: BridgeSocket, options: LiveBridgeOptions) {
           type: "session.instructions.append",
           event_id: "greeting",
           delegation_id: null,
-          content: liveGreeting,
+          content: options.greeting ?? liveGreeting,
         });
         for (const payload of audioQueue)
           send(upstream, { type: "session.input_audio.append", audio: payload });
@@ -403,7 +405,7 @@ export function bridgeLive(phone: BridgeSocket, options: LiveBridgeOptions) {
         send(upstream, {
           type: "session.start",
           session: {
-            model: options.model ?? "gpt-live-1",
+            model: options.model ?? "gpt-live-1.1",
             store: false,
             instructions: options.conversationInstructions ?? liveVoiceInstructions,
             audio: {

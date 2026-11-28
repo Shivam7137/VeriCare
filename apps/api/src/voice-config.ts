@@ -71,6 +71,9 @@ function publicOrigin(value: string): string | undefined {
   }
 }
 
+/** GPT-Live snapshots the Live bridge speaks to; 1.1 transcribes better and keeps a steadier voice across languages. */
+export const LIVE_MODELS = ["gpt-live-1.1", "gpt-live-1"] as const;
+
 export function readVoiceConfig(env: NodeJS.ProcessEnv = process.env): VoiceConfig {
   const value = (name: string) => env[name]?.trim() || undefined;
   const mode = value("VOICE_MODE") ?? "simulated";
@@ -83,7 +86,7 @@ export function readVoiceConfig(env: NodeJS.ProcessEnv = process.env): VoiceConf
       ?.split(",")
       .map((number) => number.trim()) ?? [];
   const realtimeModel = value("OPENAI_REALTIME_MODEL") ?? "gpt-realtime";
-  const liveModel = value("OPENAI_LIVE_MODEL") ?? "gpt-live-1";
+  const liveModel = value("OPENAI_LIVE_MODEL") ?? "gpt-live-1.1";
   const backendModel = value("OPENAI_VOICE_BACKEND_MODEL") ?? "gpt-6-luna";
   const voice = value("OPENAI_VOICE") ?? "gleam";
   const scenario = value("VOICE_SCENARIO") ?? "coordination";
@@ -100,7 +103,7 @@ export function readVoiceConfig(env: NodeJS.ProcessEnv = process.env): VoiceConf
   if (baseUrl && !publicBaseUrl) invalid.push("VOICE_PUBLIC_BASE_URL");
   if (!/^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$/.test(realtimeModel))
     invalid.push("OPENAI_REALTIME_MODEL");
-  if (liveModel !== "gpt-live-1") invalid.push("OPENAI_LIVE_MODEL");
+  if (!(LIVE_MODELS as readonly string[]).includes(liveModel)) invalid.push("OPENAI_LIVE_MODEL");
   if (!/^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$/.test(backendModel))
     invalid.push("OPENAI_VOICE_BACKEND_MODEL");
   if (
