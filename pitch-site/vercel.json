@@ -1,0 +1,6 @@
+{
+  "headers": [
+    { "source": "/(.*)\\.(html|js|css|json)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/(.*)\\.(png|mp3|mp4|woff2)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }] }
+  ]
+}

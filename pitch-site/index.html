@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VeriCare · Every patient knows where they stand</title>
+<meta name="description" content="VeriCare gives every hospital patient, and the family they choose, an AI coordinator built on the record the hospital already keeps. Cognizant BrAInstorm 2026 finale pitch by Shivam Shah and Tenisha Bajagain.">
+<meta name="theme-color" content="#12302f">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/acts.css">
+<link rel="stylesheet" href="css/edit.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-mark" viewBox="0 0 100 100"><path d="M50 0C55 35 65 45 100 50 65 55 55 65 50 100 45 65 35 55 0 50 35 45 45 35 50 0Z" fill="currentColor"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z" fill="currentColor"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-sms" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 4h16v12H9l-5 4z"/></symbol>
+    <symbol id="i-mobile" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18h2"/></g></symbol>
+    <symbol id="i-desk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></g></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16.5 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.5a6 6 0 0 1 3 5.5"/></g></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 2.5l8 3v6c0 5-3.4 8.7-8 10.5-4.6-1.8-8-5.5-8-10.5v-6z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 2.5l2.3 7.2 7.2 2.3-7.2 2.3L12 21.5l-2.3-7.2L2.5 12l7.2-2.3z"/></symbol>
+    <symbol id="i-log" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></g></symbol>
+    <symbol id="i-model" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><path d="M15 6h4v4"/></g></symbol>
+    <symbol id="i-kb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 1h13M9 7h6"/></g></symbol>
+    <symbol id="i-chain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></g></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></g></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.5 12L20 3.5M16.5 7l2.5 2.5M14 9.5l2 2"/></g></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 12.5l5 5L20 6.5"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M15 9h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9M12 6.5v1.5M12 16v1.5"/></g></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5l8-3 8 3v16M9 21v-4h6v4M8 8h2M14 8h2M8 12h2M14 12h2"/></g></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4-2.5z" fill="currentColor"/></g></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></g></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 12h4l2-6 4 12 2-6h8"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="treeSym" viewBox="0 0 48 40"><g stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"><path d="M24 7L12 21M24 7l12 14M12 21L6 34M12 21l6 13M36 21l-6 13M36 21l6 13"/></g><g fill="currentColor"><circle cx="24" cy="7" r="5"/><circle cx="12" cy="21" r="4.5"/><circle cx="36" cy="21" r="4.5"/><circle cx="6" cy="34" r="4"/><circle cx="18" cy="34" r="4"/><circle cx="30" cy="34" r="4"/><circle cx="42" cy="34" r="4"/></g></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></g></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#act-1">Skip to the pitch</a>
+
+<!-- the overhead sign that follows the reader -->
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top" aria-label="VeriCare, back to the top"><svg class="ic"><use href="#i-mark"/></svg><span>Veri<em>Care</em></span></a>
+  <nav class="topnav" aria-label="Pitch">
+    <a href="#act-1">The problem</a><a href="#act-3">How it works</a><a href="#act-5">The product</a><a href="#act-8">Safety &amp; impact</a><a href="#act-10">Next steps</a><a href="#act-11">Expansion</a>
+  </nav>
+  <div class="topact">
+    <button class="tbtn" type="button" data-cmd="play" id="topPlay"><svg class="ic"><use href="#i-play"/></svg><span>Play the pitch</span><kbd>R</kbd></button>
+    <button class="tbtn ghost" type="button" data-cmd="present">Present <kbd>P</kbd></button>
+    <button class="tbtn ghost" type="button" data-cmd="edit" aria-pressed="false" id="topEdit"><svg class="ic"><use href="#i-note"/></svg>Notes <kbd>E</kbd></button>
+  </div>
+</header>
+
+<!-- the floor-line spine: one medallion per stop, "you are here" follows the reader -->
+<nav class="spine" id="spine" aria-label="Stops on the route">
+  <svg class="spine-lines" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M14 0V1000" class="ln t"/><path d="M28 0V1000" class="ln o"/></svg>
+  <ol></ol>
+</nav>
+
+<main id="top">
+
+<!-- ===================== COVER ===================== -->
+<section class="act cover" id="cover" data-act="0" data-name="Cover" data-builds="0" data-k="cover">
+  <div class="panel">
+    <div class="sign" data-k="cover.sign">
+      <span class="s-brand"><svg class="ic"><use href="#i-mark"/></svg><span>Veri<em>Care</em></span></span>
+      <span class="s-dest"><b class="med t">E</b>Emergency</span>
+      <span class="s-dest"><b class="med o">2</b>Waiting to be seen</span>
+      <span class="s-end">Halifax Infirmary</span>
+    </div>
+    <div class="cover-body">
+      <div class="cover-copy">
+        <p class="kicker" data-k="cover.kicker">Care shouldn't come with silence.</p>
+        <h1 data-k="cover.headline">Every patient knows <span>where they stand.</span></h1>
+        <p class="lede" data-k="cover.lede">An AI coordinator for every hospital patient and the family they choose, built on the record the hospital already keeps. Nurses type nothing new.</p>
+        <div class="cta" data-k="cover.actions">
+          <button class="btn" type="button" data-cmd="play"><svg class="ic"><use href="#i-play"/></svg>Play the pitch</button>
+          <a class="btn alt" href="https://vericare-731923006486.us-central1.run.app/patient/visit" target="_blank" rel="noopener">Try the live demo<svg class="ic"><use href="#i-out"/></svg></a>
+        </div>
+        <p class="byline" data-k="cover.byline">Shivam Shah and Tenisha Bajagain · Cognizant BrAInstorm 2026 finale · fictional patients only</p>
+      </div>
+      <figure class="device phone cover-phone" data-k="cover.phone">
+        <img src="assets/screens/patient-app.png" alt="Maya's VeriCare page on her phone: Step 2 of 5, waiting to be seen, likely within about 1 h 45 min, with an I feel worse button" width="1170" height="1995">
+      </figure>
+    </div>
+    <svg class="floor" viewBox="0 0 1920 330" preserveAspectRatio="none" aria-hidden="true"><path class="ln t" d="M0 146 H 1180 C 1480 146 1560 250 1920 250"/><path class="ln o" d="M0 186 H 352 V 146"/><path class="ln o dim" d="M352 186 H 1260 C 1520 186 1600 296 1920 296"/></svg>
+    <div class="steps5" data-k="cover.steps" aria-label="The five steps of an emergency visit">
+      <div class="st"><b class="med">1</b><span>Arrived<small>checked in</small></span></div>
+      <div class="st now"><b class="med">2</b><span>Waiting<small>a range, not a guess</small></span></div>
+      <div class="st"><b class="med">3</b><span>Being seen<small>next</small></span></div>
+      <div class="st"><b class="med">4</b><span>Tests<small>if needed</small></span></div>
+      <div class="st"><b class="med">5</b><span>Decision<small>home or admitted</small></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ACT 1 · PROBLEM ===================== -->
+<section class="act" id="act-1" data-act="1" data-name="Problem" data-builds="2" data-k="act1">
+  <div class="panel">
+    <div class="sign"><h2 class="s-num"><b class="med o">1</b>The problem</h2><span class="s-dest"><svg class="ic"><use href="#i-clock"/></svg>Waiting room</span><span class="s-end">Halifax ER · 21:14</span></div>
+    <div class="a1">
+      <div class="a1-room" data-k="act1.room">
+        <div class="tv" data-k="act1.screen"><span>ED status · 21:14</span><span>Waiting room <b>23</b></span><span>Doctors on <b>2</b></span><span class="unk">Your wait <b>unknown</b></span></div>
+        <p class="ask" data-k="act1.question"><svg class="ic"><use href="#i-clock"/></svg>When will I be seen?</p>
+        <img class="maya" src="art/maya_wait.png" alt="Maya, waiting in the emergency room with her phone" data-k="act1.maya">
+        <p class="waited" data-k="act1.waited"><b id="waitedN">2 h 58 min</b> waiting</p>
+        <div class="lwscene" data-b="1" data-k="act1.walkout" aria-label="A patient gives up, walks to the exit and leaves">
+          <svg class="echair" viewBox="0 0 170 150" aria-hidden="true"><rect x="12" y="0" width="146" height="74" rx="12" fill="#9fb0b6"/><rect x="0" y="66" width="170" height="20" rx="6" fill="#8a9ca3"/><rect x="16" y="86" width="12" height="60" rx="5" fill="#7f9097"/><rect x="142" y="86" width="12" height="60" rx="5" fill="#7f9097"/></svg>
+          <div class="exit"><span class="exit-sign">EXIT</span><span class="doorway"><span class="door"></span></span></div>
+          <div class="walker">
+            <svg viewBox="0 0 300 520" aria-hidden="true">
+              <ellipse class="shadow" cx="150" cy="506" rx="80" ry="11" fill="rgba(18,48,47,.16)"/>
+              <g class="leg back"><path d="M140 356 L140 494" stroke="#24323a" stroke-width="40" stroke-linecap="round"/><path d="M128 498h40" stroke="#1b2428" stroke-width="18" stroke-linecap="round"/></g>
+              <g class="arm back"><path d="M118 258 q-6 50 -4 100" stroke="#6c7746" stroke-width="32" stroke-linecap="round" fill="none"/><rect x="88" y="350" width="52" height="58" rx="10" fill="#b5651d"/><path d="M100 354 q14 -22 28 0" stroke="#8a4a14" stroke-width="6" fill="none"/></g>
+              <g class="torso">
+                <path d="M92 382 q-6 -142 62 -148 q68 6 62 148 z" fill="#7d8a52"/>
+                <path d="M154 238 v140" stroke="#646f40" stroke-width="5"/>
+                <g class="head"><circle cx="156" cy="142" r="92" fill="#e2b48c"/><path d="M66 134 q-2 -88 90 -92 q92 4 90 92 q-26 -44 -90 -48 q-64 4 -90 48z" fill="#4a3426"/><path d="M128 146 q14 8 28 0 M184 146 q14 8 28 0" stroke="#1f2b33" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M150 198 q20 -10 40 0" stroke="#1f2b33" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+              </g>
+              <g class="leg front"><path d="M162 356 L162 494" stroke="#2f3f48" stroke-width="40" stroke-linecap="round"/><path d="M150 498h40" stroke="#1b2428" stroke-width="18" stroke-linecap="round"/></g>
+              <g class="arm front"><path d="M192 258 q8 50 4 100" stroke="#7d8a52" stroke-width="32" stroke-linecap="round" fill="none"/><circle cx="196" cy="364" r="16" fill="#e2b48c"/></g>
+            </svg>
+          </div>
+          <span class="wtag">Left without being seen</span>
+        </div>
+      </div>
+      <div class="a1-home" data-b="2" data-k="act1.home">
+        <h3>Her brother, at home</h3>
+        <img class="bro" src="art/lin_call_worried.png" alt="Her brother on the phone, worried">
+        <ol class="calls" data-k="act1.calls">
+          <li><svg class="ic"><use href="#i-x"/></svg>20:52 · Halifax ER desk · no answer</li>
+          <li><svg class="ic"><use href="#i-x"/></svg>21:05 · Halifax ER desk · no answer</li>
+          <li><svg class="ic"><use href="#i-x"/></svg>21:14 · Halifax ER desk · no answer</li>
+        </ol>
+        <p class="nobody">Nobody picks up.</p>
+      </div>
+    </div>
+    <div class="lwbs" data-b="1" data-k="act1.facts">
+      <p class="big"><b>52,521</b><span>Nova Scotians left an emergency department without being seen in 2023–24. About <strong>1 in 10</strong> visits.</span></p>
+      <p class="also"><b>2.96 h</b><span>average wait to see a clinician</span></p>
+    </div>
+    <p class="src" data-k="act1.source">Source: Nova Scotia Department of Health and Wellness, Emergency Department Accountability Report 2023–24.</p>
+  </div>
+</section>
+
+<!-- ===================== ACT 2 · VERICARE ===================== -->
+<section class="act" id="act-2" data-act="2" data-name="VeriCare" data-builds="1" data-k="act2">
+  <div class="panel">
+    <div class="sign"><h2 class="s-num"><b class="med o">2</b>VeriCare</h2><span class="s-dest"><svg class="ic"><use href="#i-users"/></svg>Every patient, and the family they choose</span><span class="s-end">The real product</span></div>
+    <div class="a2-head" data-k="act2.head">
+      <p class="word"><svg class="ic"><use href="#i-mark"/></svg><span>Veri<em>Care</em></span></p>
+      <p class="line">An AI coordinator for every patient. Starting in the ER.</p>
+    </div>
+    <svg class="a2-lines" viewBox="0 0 1920 200" preserveAspectRatio="none" aria-hidden="true" data-b="1"><path class="ln t" d="M960 0 C 960 120 300 70 300 200"/><path class="ln t" d="M960 0 C 960 120 760 80 760 200"/><path class="ln o" d="M960 0 C 960 120 1160 80 1160 200"/><path class="ln o" d="M960 0 C 960 120 1610 70 1610 200"/></svg>
+    <div class="chans" data-b="1" data-k="act2.channels">
+      <figure class="chan" data-k="act2.phone"><div class="device phone sm"><video src="clips/c1.mp4#t=0.4" muted loop playsinline preload="metadata" aria-label="Recorded call with Alex, the voice agent"></video></div><figcaption><b class="med t"><svg class="ic"><use href="#i-phone"/></svg></b><span>A phone line<small>Alex, for family calls</small></span></figcaption></figure>
+      <figure class="chan" data-k="act2.sms"><div class="device phone sm"><video src="clips/r1b.mp4#t=0.4" muted loop playsinline preload="metadata" aria-label="Real text messages to her brother"></video></div><figcaption><b class="med t"><svg class="ic"><use href="#i-sms"/></svg></b><span>Text messages<small>to the family she approves</small></span></figcaption></figure>
+      <figure class="chan" data-k="act2.page"><div class="device phone sm"><video src="clips/p1.mp4#t=0.4" muted loop playsinline preload="metadata" aria-label="Maya's VeriCare page"></video></div><figcaption><b class="med o"><svg class="ic"><use href="#i-mobile"/></svg></b><span>A page from a link<small>nothing to download</small></span></figcaption></figure>
+      <figure class="chan wide" data-k="act2.desk"><div class="device laptop"><video src="clips/d1.mp4#t=0.4" muted loop playsinline preload="metadata" aria-label="The nurses' board filling itself in"></video></div><figcaption><b class="med o"><svg class="ic"><use href="#i-desk"/></svg></b><span>The nurses' own screen<small>nothing new to type</small></span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ACT 3 · SYSTEM: a few simple modules on one line ===================== -->
+<section class="act" id="act-3" data-act="3" data-name="System" data-builds="5" data-k="act3">
+  <div class="panel">
+    <div class="sign"><h2 class="s-num"><b class="med o">3</b>How it works</h2><span class="s-dest"><svg class="ic"><use href="#i-code"/></svg>Teal: plain code</span><span class="s-dest"><svg class="ic"><use href="#i-spark"/></svg>Orange: AI</span><span class="s-end">Read-only from OPOR</span></div>
+    <div class="a3" data-k="act3.overview">
+      <svg class="wires" viewBox="0 0 1920 968" preserveAspectRatio="none" aria-hidden="true">
+        <path data-s="1" d="M452 318 H560"/>
+        <path data-s="4" class="o" d="M1080 345 H1200"/>
+        <path data-s="5" d="M1400 345 H1460 M1460 160 V640 M1460 160 H1510 M1460 320 H1510 M1460 480 H1510 M1460 640 H1510"/>
+        <path data-s="5" d="M820 569 V720"/>
+      </svg>
+      <div class="rec" data-s="0" data-k="act3.record">
+        <h3><svg class="ic"><use href="#i-wave"/></svg>Hospital record</h3>
+        <p class="sub">OPOR · HL7 v2 · read only</p>
+        <ul><li><b>ADT^A04</b>arrival</li><li><b>ADT^A08</b>triage</li><li><b>ADT^A02</b>moved</li><li><b>ORU^R01</b>results</li></ul>
+      </div>
+      <div class="core" data-k="act3.core">
+        <h3><svg class="ic"><use href="#i-mark"/></svg>VeriCare<span>four modules · plain code</span></h3>
+        <div class="mod" data-s="1" data-k="act3.state"><b class="med">1</b><span><strong>Visit state</strong>where the patient is</span></div>
+        <div class="mod" data-s="2" data-k="act3.model"><b class="med">2</b><span><strong>Wait model</strong>a wait estimate, as a range</span></div>
+        <div class="mod" data-s="4" data-k="act3.kb"><b class="med">3</b><span><strong>Knowledge base</strong>staff-approved answers</span></div>
+        <div class="mod" data-s="3" data-k="act3.guardian"><b class="med">4</b><span><strong>Guardian</strong>who can know what</span></div>
+      </div>
+      <div class="ai" data-s="4" data-k="act3.ai"><b class="star"><svg class="ic"><use href="#i-mark"/></svg></b><strong>An AI assistant</strong><span>for every patient</span></div>
+      <div class="chans3" data-s="5" data-k="act3.channels">
+        <div style="top:calc(100 * var(--p))"><b class="med o"><svg class="ic"><use href="#i-mobile"/></svg></b><span><strong>Patient app</strong>her step and her wait</span></div>
+        <div style="top:calc(260 * var(--p))"><b class="med o"><svg class="ic"><use href="#i-sms"/></svg></b><span><strong>Text messages</strong>family she approves</span></div>
+        <div style="top:calc(420 * var(--p))"><b class="med o"><svg class="ic"><use href="#i-phone"/></svg></b><span><strong>Phone · Alex</strong>multi-language, after a code</span></div>
+        <div style="top:calc(580 * var(--p))"><b class="med o"><svg class="ic"><use href="#i-desk"/></svg></b><span><strong>Nurses' desk</strong>tasks for the care team</span></div>
+      </div>
+      <p class="ledger3" data-s="5" data-k="act3.ledger"><svg class="ic"><use href="#i-chain"/></svg>Every decision, by the AI or by rules, goes into a hash-chained audit ledger</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ACT 4 · THE AI ASSISTANT ===================== -->
+<section class="act" id="act-4" data-act="4" data-name="Agent" data-builds="3" data-k="act4">
+  <div class="panel">
+    <div class="sign"><h2 class="s-num"><b class="med o">4</b>The AI assistant</h2><span class="s-dest"><svg class="ic"><use href="#i-spark"/></svg>One for every visit</span></div>
+    <div class="a4">
+      <svg class="spokes" viewBox="0 0 1920 620" preserveAspectRatio="none" aria-hidden="true">
+        <path data-s="0" d="M960 300 C 700 300 640 110 470 110"/><path data-s="0" d="M960 300 H 470"/><path data-s="1" d="M960 300 C 700 300 640 490 470 490"/>
+        <path data-s="2" d="M960 300 C 1220 300 1280 110 1450 110"/><path data-s="1" d="M960 300 H 1450"/><path data-s="3" d="M960 300 C 1220 300 1280 490 1450 490"/>
+      </svg>
+      <div class="hub" data-k="act4.hub"><svg class="ic"><use href="#i-spark"/></svg><b>Visit Agent</b><small>an AI assistant for one patient</small></div>
+      <div class="f4 l" data-s="0" style="top:calc(110 * var(--p))" data-k="act4.events"><b class="med"><svg class="ic"><use href="#i-bolt"/></svg></b><span><strong>Wakes on events</strong>only when her visit changes</span></div>
+      <div class="f4 l" data-s="0" style="top:calc(300 * var(--p))" data-k="act4.phi"><b class="med"><svg class="ic"><use href="#i-lock"/></svg></b><span><strong>No access to PHI</strong>never sees who she is</span></div>
+      <div class="f4 l" data-s="1" style="top:calc(490 * var(--p))" data-k="act4.lang"><b class="med"><svg class="ic"><use href="#i-globe"/></svg></b><span><strong>Multi-language</strong>switches mid-call</span></div>
+      <div class="f4 r" data-s="2" style="top:calc(110 * var(--p))" data-k="act4.tools"><b class="med"><svg class="ic"><use href="#i-code"/></svg></b><span><strong>8 tools, nothing else</strong>one of them is do nothing</span></div>
+      <div class="f4 r" data-s="1" style="top:calc(300 * var(--p))" data-k="act4.rag"><b class="med"><svg class="ic"><use href="#i-kb"/></svg></b><span><strong>RAG knowledge base</strong>staff-approved answers only</span></div>
+      <div class="f4 r" data-s="3" style="top:calc(490 * var(--p))" data-k="act4.layers"><b class="med"><svg class="ic"><use href="#i-shield"/></svg></b><span><strong>Multi-layer safety</strong>code checks before and after</span></div>
+      <ul class="tools" data-s="2" data-k="act4.toolstrip" aria-label="The agent's eight tools">
+        <li><svg class="ic"><use href="#i-sms"/></svg>Notify</li>
+        <li><svg class="ic"><use href="#i-kb"/></svg>Answer</li>
+        <li><svg class="ic"><use href="#i-clock"/></svg>Check in</li>
+        <li><svg class="ic"><use href="#i-inbox"/></svg>Staff task</li>
+        <li><svg class="ic"><use href="#i-alert"/></svg>Report a gap</li>
+        <li><svg class="ic"><use href="#i-users"/></svg>Hand off</li>
+        <li><svg class="ic"><use href="#i-bolt"/></svg>Wake later</li>
+        <li class="zero"><svg class="ic"><use href="#i-pause"/></svg>Do nothing</li>
+      </ul>
+      <p class="rule" data-b="3" data-k="act4.rule">Judgement from the AI. <span>Authority from code.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ACT 5 · THE LIVE APP, wired in ===================== -->
+<section class="act" id="act-5" data-act="5" data-name="Live app" data-builds="5" data-fall="app" data-k="act5">
+  <div class="panel">
+    <div class="sign"><h2 class="s-num"><b class="med o">5</b>The product, live</h2>
+      <ol class="beats" id="beats5" aria-label="What Tenisha shows">
+        <li title="Her step and a range"><svg class="ic"><use href="#i-clock"/></svg></li>
+        <li title="Adds her brother, a real text"><svg class="ic"><use href="#i-users"/></svg></li>
+        <li title="I feel worse"><svg class="ic"><use href="#i-alert"/></svg></li>
+        <li title="Confidential"><svg class="ic"><use href="#i-lock"/></svg></li>
+        <li title="+3 Urgent"><svg class="ic"><use href="#i-bolt"/></svg></li>
+      </ol>
+      <span class="s-end live"><i></i>Live · fictional patients</span></div>
+    <div class="a5main">
+    <div class="appframe" data-k="act5.app">
+      <iframe id="appF" title="VeriCare, the live app" data-path="/professional/ed/showcase?stage=1" allow="clipboard-write"></iframe>
+      <div class="appoff" id="appOff" hidden>
+        <img src="assets/screens/desk-guided.png" alt="">
+        <div class="appoff-msg"><strong>The live app isn't answering at <span id="appBase">localhost:3100</span>.</strong><span>Start it with <code>npm run dev</code>, switch to Cloud Run below, or press F for the recorded clip.</span><button class="btn sm" type="button" id="appRetry">Try again</button></div>
+      </div>
+    </div>
+    <aside class="why" data-k="act5.model" aria-label="How VeriCare finds Maya">
+      <h3><svg class="ic"><use href="#i-sms"/></svg>VeriCare finds Maya</h3>
+      <ol>
+        <li data-w="1"><b class="med t"><svg class="ic"><use href="#i-pin"/></svg></b><span><strong>She registers at the desk</strong>nothing to download, no sign-up: the hospital record already has her number</span></li>
+        <li data-w="1"><b class="med t"><svg class="ic"><use href="#i-sms"/></svg></b><span><strong>VeriCare texts her first</strong>“You can get text updates about your emergency visit. Reply YES.” Nothing else until she does</span></li>
+        <li data-w="1"><b class="med t"><svg class="ic"><use href="#i-check"/></svg></b><span><strong>One word: YES</strong>“You're set. We'll text you when your step or estimate changes.”</span></li>
+        <li data-w="2"><b class="med t"><svg class="ic"><use href="#i-users"/></svg></b><span><strong>She adds her brother</strong>“Maya added you to updates…”, he says YES, and he's in</span></li>
+        <li data-w="5" class="o"><b class="med o"><svg class="ic"><use href="#i-heart"/></svg></b><span><strong>Every step, until home</strong>her range, why it moved, “The care team is with you now”, “Your visit has ended”</span></li>
+      </ol>
+    </aside>
+    </div>
+    <div class="a5bar" data-k="act5.bar">
+      <span class="hint">Click inside the app to use it · click the frame edge to get the slide keys back</span>
+      <label class="base" for="appSel">App at
+        <select id="appSel">
+          <option value="http://localhost:3100">This laptop</option>
+          <option value="https://vericare-731923006486.us-central1.run.app" data-path="/professional/ed">Cloud Run (no showcase page yet)</option>
+        </select>
+      </label>
+      <a class="btn sm alt" id="appOpen" href="http://localhost:3100/professional/ed/showcase" target="_blank" rel="noopener">New tab<svg class="ic"><use href="#i-out"/></svg></a>
+      <button class="btn sm alt" type="button" data-cmd="fallback"><svg class="ic"><use href="#i-film"/></svg>Clip <kbd>F</kbd></button>
+      <span class="dclock" data-clock="5"><b>0:00</b> of 1:15</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ACT 6 · CALLS ===================== -->
+<section class="act" id="act-6" data-act="6" data-name="Calls" data-builds="8" data-fall="call" data-k="act6">
+  <div class="panel">
+    <div class="sign"><h2 class="s-num"><b class="med o">6</b>The calls</h2><span class="s-dest"><svg class="ic"><use href="#i-phone"/></svg>Shivam on speaker</span><span class="s-end live"><i></i><span id="live6">Live call</span><span class="dclock" data-clock="6"><b>0:00</b> of 0:55</span></span></div>
+    <div class="a6">
+      <figure class="callphone" data-k="act6.phone"><div class="device phone"><div class="sms" aria-label="Texts on the caller's phone"><div class="sms-top"><span class="sms-av">V</span><b>VeriCare</b><small>Text message</small></div><div class="sms-thread" id="smsThread" aria-live="polite"></div></div></div><figcaption id="phoneCap">Her brother's phone · texts</figcaption></figure>
+      <div class="map" id="map6" data-k="act6.map"></div>
+    </div>
+    <div class="callband" id="call6" data-k="act6.call">
+      <figure class="spk caller"><img id="callerImg" src="art/lin_call_worried.png" alt=""><figcaption id="callerName">Her brother</figcaption></figure>
+      <div class="bubbles" id="tx6" aria-live="polite"></div>
+      <figure class="spk alex"><span class="alexav"><svg class="ic"><use href="#i-spark"/></svg></span><figcaption>Alex</figcaption></figure>
+    </div>
+    <!-- the app's call bridge: posts the live Twilio call (transcript + tool outcomes) to this page -->
+    <iframe id="callBridge" title="Live call feed" hidden aria-hidden="true" tabindex="-1"></iframe>
+  </div>
+</section>
+
+<!-- ===================== ACT 8 · RESPONSIBLE, MEASURED, READY ===================== -->
+<!-- ===================== ACT 8 · THE GUARDIAN ===================== -->
+<section class="act" id="act-8" data-act="8" data-name="Guardian" data-builds="2" data-k="act8">
+  <div class="panel">
+    <div class="sign"><h2 class="s-num"><b class="med o">7</b>The Guardian</h2><span class="s-dest"><svg class="ic"><use href="#i-shield"/></svg>Trust, enforced in code</span><span class="s-end live" id="gdLive" hidden><i></i>Live from today's demo</span></div>
+    <div class="gd" data-k="act8.guardian">
+      <p class="gd-hero">The AI never decides <em>what's true</em>. Plain code does.</p>
+      <div class="gd-flow">
+        <div class="gd-in"><b class="med o"><svg class="ic"><use href="#i-spark"/></svg></b><strong>The AI wants to tell someone</strong><span>Alex on a call, or her Visit Agent</span></div>
+        <svg class="gd-arrow" viewBox="0 0 80 40" aria-hidden="true"><path d="M4 20h62M52 8l14 12-14 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="gd-box">
+          <h3><svg class="ic"><use href="#i-shield"/></svg>Five checks, every time</h3>
+          <ol class="gd-checks" data-b="1">
+            <li><b class="med t"><svg class="ic"><use href="#i-key"/></svg></b><span><strong>Who is asking?</strong>her own phone, or the 8-digit code</span></li>
+            <li><b class="med t"><svg class="ic"><use href="#i-users"/></svg></b><span><strong>Did Maya say yes?</strong>only people she added, only what she chose</span></li>
+            <li><b class="med t"><svg class="ic"><use href="#i-lock"/></svg></b><span><strong>Is her record sensitive?</strong>then a person tells, never a machine</span></li>
+            <li><b class="med t"><svg class="ic"><use href="#i-alert"/></svg></b><span><strong>Is she critically ill?</strong>family hears it from staff</span></li>
+            <li><b class="med t"><svg class="ic"><use href="#i-wave"/></svg></b><span><strong>Is the hospital data fresh?</strong>nothing older than 15 minutes</span></li>
+          </ol>
+        </div>
+        <svg class="gd-arrow" viewBox="0 0 80 40" aria-hidden="true"><path d="M4 20h62M52 8l14 12-14 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <ul class="gd-out" data-b="1">
+          <li class="ok"><b class="med"><svg class="ic"><use href="#i-check"/></svg></b><span><strong>Share</strong>facts code wrote, word for word</span></li>
+          <li class="same"><b class="med"><svg class="ic"><use href="#i-x"/></svg></b><span><strong>One polite sentence</strong>a stranger can't tell if she's here</span></li>
+          <li class="staff"><b class="med"><svg class="ic"><use href="#i-inbox"/></svg></b><span><strong>Hand to a nurse</strong>a task with a one-line summary</span></li>
+        </ul>
+      </div>
+      <div class="gd-foot" data-b="2">
+        <div class="gd-live" aria-live="polite">
+          <div><b data-total="decisions">–</b><span>decisions on record</span></div>
+          <div class="stop"><b data-total="stopped">–</b><span>stopped by the Guardian</span></div>
+          <div><b data-total="messages">–</b><span>messages sent, each one checked</span></div>
+        </div>
+        <div class="gd-canada">
+          <h4>Built to Canada's guiding principles for AI in health</h4>
+          <ul>
+            <li><small>Privacy &amp; security</small>The model never sees names, numbers or results</li>
+            <li><small>Safety &amp; oversight</small>Any doubt goes to a nurse; it never diagnoses</li>
+            <li><small>Accountability</small>Every decision on a hash-chained record</li>
+            <li><small>Transparency</small>Each decision labelled model or rules</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ACT 9 · IMPACT ===================== -->
+<section class="act" id="act-9" data-act="9" data-name="Impact" data-builds="1" data-k="act9">
+  <div class="panel">
+    <div class="sign"><h2 class="s-num"><b class="med o">8</b>Who it helps</h2><span class="s-dest"><svg class="ic"><use href="#i-heart"/></svg>Maya, her family, the ER</span></div>
+    <!-- one scene that turns from before to after by itself (app.js adds .play on the first click) -->
+    <div class="sc" data-k="act9.story">
+      <div class="sc-card" id="scene9">
+        <span class="sc-tag"><i class="b4">Before</i><i class="af">With VeriCare</i></span>
+        <div class="sc-art">
+          <div class="sc-maya"><img class="b4" src="art/maya_wait.png" alt="Maya waiting, worried"><img class="af" src="art/maya_phone_smile.png" alt="Maya reading her update"></div>
+          <div class="sc-bro"><img class="b4" src="art/lin_call_worried.png" alt="Her brother calling the desk"><img class="af face" src="art/face_lin_smile.png" alt="Her brother, reassured"></div>
+          <img class="sc-nurse af" src="art/nurse.png" alt="The nurse">
+        </div>
+        <div class="sc-say">
+          <p class="b4"><b>Three hours.</b> No idea when. Her brother calls the desk; nobody picks up.</p>
+          <p class="af">She knows her step. He knows <b>without calling</b>. The nurse gets his question <b>as a task</b>.</p>
+        </div>
+        <div class="sc-num"><b data-count="1667" data-suffix=" h" data-delay="1900">1,667 h</b><span>staff time back a year in one busy ER, for about C$25k</span></div>
+      </div>
+    </div>
+    <div class="im-nums" data-k="act9.numbers">
+      <div data-b="1"><b data-count="1.3" data-suffix=" M">1.3 M</b><span>Canadians left an ER without care in one year (2022–23)</span></div>
+      <div data-b="1"><b data-count="90" data-prefix="−" data-suffix="%">−90%</b><span>family calls when one ICU sent updates like these</span></div>
+    </div>
+    <div class="im-biz" data-b="1" data-k="act9.business">
+      <span><svg class="ic"><use href="#i-coin"/></svg><b>~C$0.50</b> a visit to run</span>
+      <span><svg class="ic"><use href="#i-building"/></svg><b>Buyer:</b> Nova Scotia Health, per department</span>
+      <span><svg class="ic"><use href="#i-users"/></svg><b>15.5 M</b> ER visits a year in Canada</span>
+      <span><svg class="ic"><use href="#i-wave"/></svg>Runs on data hospitals <b>already send</b></span>
+    </div>
+    <p class="src">Sources: CIHI figures via CTV News (1.3 M of 15.1 M ER visits ended without care, 2022–23); CIHI NACRS (15.5 M ER visits, 2023–24); Relias Media, structured ICU family updates (3.26 → 0.33 calls per family). Hours and cost are projections (50,000 visits, half of one 4-minute call, C$0.50 a visit) the pilot will measure.</p>
+  </div>
+</section>
+
+<!-- ===================== ACT 10 · NEXT STEPS ===================== -->
+<section class="act" id="act-10" data-act="10" data-name="Next steps" data-builds="1" data-k="act10">
+  <div class="panel">
+    <div class="sign"><h2 class="s-num"><b class="med o">9</b>Next steps</h2><span class="s-dest"><svg class="ic"><use href="#i-check"/></svg>Ready for one ER</span><span class="s-end">Next stop: one Halifax ER<svg class="ic"><use href="#i-arrow"/></svg></span></div>
+    <div class="ns-now" data-k="act10.now">
+      <b class="med o"><svg class="ic"><use href="#i-bolt"/></svg></b>
+      <p><strong>The timing is now.</strong> The record VeriCare reads, Nova Scotia's One Person One Record, went live in the Halifax region on <b>9 May 2026</b> and in <b>every Nova Scotia hospital on 14 November 2026</b>.</p>
+    </div>
+    <div class="ns-proof" data-k="act10.proof">
+      <span><svg class="ic"><use href="#i-check"/></svg><b>488</b> automated tests passing</span>
+      <span><svg class="ic"><use href="#i-clock"/></svg><b>~1.6 s</b> per AI decision · rules after 8 s</span>
+      <span><svg class="ic"><use href="#i-wave"/></svg>A <b>3-hour</b> ER shift replayed in under a minute</span>
+      <span><svg class="ic"><use href="#i-coin"/></svg><b>~C$0.50</b> a visit to run</span>
+    </div>
+    <div class="road" data-k="act10.road">
+      <svg class="road-ln" viewBox="0 0 1600 40" preserveAspectRatio="none" aria-hidden="true"><path class="ln t" d="M40 20 H1560"/></svg>
+      <div class="stop now"><b class="med"><svg class="ic"><use href="#i-check"/></svg></b><strong>Today</strong><small>a working product, fictional patients</small></div>
+      <div class="stop"><b class="med"><svg class="ic"><use href="#i-log"/></svg></b><strong>Weeks 1–4</strong><small>count today's calls · privacy review · Canadian hosting</small></div>
+      <div class="stop"><b class="med"><svg class="ic"><use href="#i-eye"/></svg></b><strong>Shadow mode</strong><small>reads the real feed, tells no one</small></div>
+      <div class="stop next"><em class="tag">Next stop<svg class="ic"><use href="#i-arrow"/></svg></em><b class="med"><svg class="ic"><use href="#i-heart"/></svg></b><strong>Opt-in pilot</strong><small>one Halifax ER, patients join by text</small></div>
+      <div class="stop"><b class="med"><svg class="ic"><use href="#i-building"/></svg></b><strong>Every hospital</strong><small>wards and after discharge, on every OPOR site</small></div>
+    </div>
+    <div class="ns-row" data-b="1" data-k="act10.ask">
+      <div class="ns-win">
+        <h3>Success means</h3>
+        <ul>
+          <li><svg class="ic"><use href="#i-phone"/></svg>Fewer calls to the desk</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Ranges that hold on real data</li>
+          <li><svg class="ic"><use href="#i-bolt"/></svg>Faster recheck after "I feel worse"</li>
+          <li><svg class="ic"><use href="#i-lock"/></svg>Zero wrong disclosures</li>
+        </ul>
+      </div>
+      <div class="ns-ask">
+        <h3>Our ask</h3>
+        <ol>
+          <li>One Halifax ER to pilot with</li>
+          <li>Read-only access to its feed, shadow mode first</li>
+          <li>A privacy review with Nova Scotia Health</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ACT 11 · FUTURE EXPANSION ===================== -->
+<section class="act" id="act-11" data-act="11" data-name="Expansion" data-builds="2" data-k="act11">
+  <div class="panel">
+    <div class="sign"><h2 class="s-num"><b class="med o">10</b>Future expansion</h2><span class="s-dest"><svg class="ic"><use href="#i-building"/></svg>Surgery, discharge, appointments · every province</span><span class="s-end">B2B · health authorities and hospitals</span></div>
+    <div class="fx" data-k="act11.modules">
+      <div class="fx-mods">
+        <div class="fx-mod"><b class="med t"><svg class="ic"><use href="#i-clock"/></svg></b><span><strong>Appointment booking</strong>Alex finds an open slot by phone, any hour</span><em>Prototyped in Alex</em></div>
+        <div class="fx-mod"><b class="med t"><svg class="ic"><use href="#i-log"/></svg></b><span><strong>Rescheduling</strong>can't make it? a new time in one call, not a missed visit</span><em>Prototyped in Alex</em></div>
+        <div class="fx-mod"><b class="med t"><svg class="ic"><use href="#i-phone"/></svg></b><span><strong>Call forwarding</strong>to the right named person, after the caller approves</span><em>Prototyped in Alex</em></div>
+      </div>
+      <div class="fx-stat">
+        <b>−25%</b>
+        <span><strong>fewer no-shows</strong>when patients get digital reminders: 21% → 15% across 21 studies</span>
+        <small>In parts of Canada, 20–30% of booked appointments go unattended</small>
+      </div>
+    </div>
+    <div class="fx-route" data-b="1" data-k="act11.route">
+      <svg class="fx-ln" viewBox="0 0 1600 40" preserveAspectRatio="none" aria-hidden="true"><path class="ln o" d="M40 20 H1560"/></svg>
+      <div class="fx-city now"><b class="med"><svg class="ic"><use href="#i-pin"/></svg></b><strong>Halifax</strong><small>pilot with Nova Scotia Health</small></div>
+      <div class="fx-city"><b class="med"><svg class="ic"><use href="#i-pin"/></svg></b><strong>Toronto</strong><small>Ontario: about 6 M ER visits a year</small></div>
+      <div class="fx-city"><b class="med"><svg class="ic"><use href="#i-pin"/></svg></b><strong>Vancouver</strong><small>BC's health authorities</small></div>
+      <div class="fx-city all"><b class="med"><svg class="ic"><use href="#i-globe"/></svg></b><strong>Across Canada</strong><small>15.5 M ER visits a year, plus every clinic booking</small></div>
+    </div>
+    <div class="fx-biz" data-b="1" data-k="act11.business">
+      <span><svg class="ic"><use href="#i-building"/></svg><b>B2B:</b> sold to health authorities and hospitals, per department</span>
+      <span><svg class="ic"><use href="#i-wave"/></svg>Same standard hospital data (HL7) in every province</span>
+      <span><svg class="ic"><use href="#i-mobile"/></svg>Nothing for patients to download</span>
+    </div>
+    <p class="thanks three" data-b="2" data-k="act11.thanks"><img src="art/face_maya_smile.png" alt=""><span><b>Clarity</b> for the patient</span><span><b>Reassurance</b> for the family</span><span><b>Time</b> for the care team</span></p>
+    <p class="thanks-sub" data-b="2">We can't always shorten the wait. But no one should feel forgotten while they wait.</p>
+    <p class="team" data-b="2">Shivam Shah · Tenisha Bajagain · Team VeriCare, Halifax</p>
+    <p class="src">Sources: BMJ Open 2016 meta-analysis of digital appointment notifications (no-shows 15% vs 21%); CMAJ 2020 series on no-shows (rates of 20–30% reported in some provinces); CIHI NACRS 2023–24 (15.5 M ER visits); Ontario figure as reported by CTV News (2024). Booking, rescheduling and forwarding run in the prototype on fictional data; connecting to a hospital's scheduling system is part of the expansion.</p>
+  </div>
+</section>
+
+<footer class="foot" data-k="footer">
+  <div class="foot-in">
+    <p class="foot-brand"><svg class="ic"><use href="#i-mark"/></svg><span>Veri<em>Care</em></span></p>
+    <p>Shivam Shah · Tenisha Bajagain · Team VeriCare, Halifax</p>
+    <p class="links"><a href="https://github.com/Shivam7137/VeriCare" target="_blank" rel="noopener">github.com/Shivam7137/VeriCare</a><a href="https://vericare-731923006486.us-central1.run.app/professional/ed" target="_blank" rel="noopener">Live demo (fictional patients)</a></p>
+    <p class="keys"><kbd>R</kbd> play the pitch · <kbd>P</kbd> present · <kbd>E</kbd> notes · in Present: <kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>Shift</kbd>+<kbd>→</kbd>/<kbd>←</kbd> whole slide ·<kbd>Shift</kbd>+<kbd>1</kbd>–<kbd>8</kbd> acts · <kbd>T</kbd> clock · <kbd>S</kbd> speaker notes · <kbd>F</kbd> fallback · <kbd>H</kbd> hide bar · <kbd>Esc</kbd> leave</p>
+  </div>
+</footer>
+</main>
+
+<!-- presenter HUD -->
+<div class="hud" id="hud" hidden>
+  <div class="hud-row">
+    <span class="hud-where"><b id="hudAct">Act 1</b> · <span id="hudWho"></span></span>
+    <span class="hud-clock" id="hudClock" data-s="ok">Clock <b id="hudT">0:00</b> · act ends <span id="hudTarget">0:11</span> · hard stop 10:00</span>
+    <span class="sp"></span>
+    <button type="button" data-cmd="prevSlide" class="hud-slide" title="Previous slide, skipping its steps (Shift+←)">◀ Slide <kbd>⇧←</kbd></button>
+    <button type="button" data-cmd="nextSlide" class="hud-slide next" title="Next slide, skipping the steps left on this one (Shift+→)">Next slide ▶ <kbd>⇧→</kbd></button>
+    <button type="button" data-cmd="clock" id="hudRun">Start clock <kbd>T</kbd></button>
+    <button type="button" data-cmd="notes" id="hudNotes" aria-pressed="false">Speaker notes <kbd>S</kbd></button>
+    <button type="button" data-cmd="edit">Notes <kbd>E</kbd></button>
+    <button type="button" data-cmd="exit">Leave <kbd>Esc</kbd></button>
+  </div>
+  <div class="hud-notes" id="hudNotesBox" hidden></div>
+</div>
+<div class="cap" id="cap" aria-live="polite" hidden><b id="capW"></b><span id="capT"></span></div>
+<div class="player" id="player" hidden>
+  <button type="button" data-cmd="play" id="plBtn" aria-label="Pause"><svg class="ic"><use href="#i-pause"/></svg></button>
+  <input type="range" id="plScrub" min="0" max="300" step="0.1" value="0" aria-label="Position in the pitch">
+  <span id="plTime">0:00 / 4:27</span>
+  <button type="button" data-cmd="stop" class="pl-x">Stop</button>
+</div>
+<div class="fall" id="fall" hidden>
+  <video id="fallV" playsinline></video>
+  <div class="fall-bar"><b>Recorded fallback</b><span id="fallWhat"></span><span>Esc or F returns</span></div>
+</div>
+<audio id="fallA" preload="none" src="media/film/mix.mp3"></audio>
+
+<script src="js/app.js"></script>
+<script src="js/edit.js"></script>
+<script src="js/walkout.js"></script>
+</body>
+</html>
